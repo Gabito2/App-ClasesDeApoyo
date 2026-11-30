@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Halo suave -->
+    <path
+        android:pathData="M54,54 m-34,0 a34,34 0 1,0 68,0 a34,34 0 1,0 -68,0"
+        android:fillColor="#14FFFFFF" />
+
+    <!-- Birrete: tablero -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28 L82,41.5 L54,55 L26,41.5 Z" />
+
+    <!-- Birrete: cuerpo -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M37.8,46.5 L37.8,58 C37.8,63.5 44,67 54,67 C64,67 70.2,63.5 70.2,58 L70.2,46.5 Z" />
+
+    <!-- Borla -->
+    <path
+        android:pathData="M82,42 L82,62.5"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.4"
+        android:strokeLineCap="round" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M82,66.5 m-3.4,0 a3.4,3.4 0 1,0 6.8,0 a3.4,3.4 0 1,0 -6.8,0" />
+</vector>

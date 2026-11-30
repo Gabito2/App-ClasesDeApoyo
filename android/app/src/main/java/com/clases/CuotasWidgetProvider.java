@@ -111,8 +111,10 @@ public class CuotasWidgetProvider extends AppWidgetProvider {
         for (int i = 0; i < MAX_ROWS; i++) {
             int resId = filaId(i);
             if (i < filas.size()) {
+                Item item = filas.get(i);
                 views.setViewVisibility(resId, View.VISIBLE);
-                views.setTextViewText(resId, filas.get(i).texto());
+                views.setTextViewText(resId, item.texto());
+                views.setTextColor(resId, context.getColor(colorDeFila(item)));
             } else {
                 views.setViewVisibility(resId, View.GONE);
             }
@@ -149,6 +151,13 @@ public class CuotasWidgetProvider extends AppWidgetProvider {
         inicio.set(Calendar.SECOND, 0);
         inicio.set(Calendar.MILLISECOND, 0);
         return inicio;
+    }
+
+    /** Color del texto según el estado de la cuota, para que el widget se lea de un vistazo. */
+    private static int colorDeFila(Item item) {
+        if (item.vencida) return R.color.brand_primary;
+        if (item.dias == 0) return R.color.brand_primary_light;
+        return R.color.app_text;
     }
 
     private static int filaId(int i) {

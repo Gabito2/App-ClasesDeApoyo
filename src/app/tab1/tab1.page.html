@@ -90,23 +90,23 @@
 
   <ion-list class="lista" lines="none" appEntradaLista>
     @for (a of alumnosFiltrados; track a.id) {
-    <ion-item class="ficha" (click)="verEstadoCuenta(a)">
+    <ion-item class="ficha" [ngClass]="estadoClase(a)" (click)="verEstadoCuenta(a)">
       <div class="ficha-contenido">
-        <div class="ficha-principal">
-          <div class="ficha-avatar" [ngClass]="estadoClase(a)">{{ a.nombre.charAt(0) }}{{ a.apellido.charAt(0) }}</div>
-          <div class="ficha-info">
+        <div class="ficha-avatar" [ngClass]="estadoClase(a)">{{ a.nombre.charAt(0) }}{{ a.apellido.charAt(0) }}</div>
+        <div class="ficha-info">
+          <div class="ficha-linea">
             <h2>{{ a.nombre }} {{ a.apellido }}</h2>
-            <div class="ficha-meta">
-              <span class="ficha-monto">${{ a.montoMensual | number }}</span>
-              <span class="ficha-punto">·</span>
-              <span>Día {{ a.diaEntrada }}</span>
-            </div>
+            <span class="ficha-monto">${{ a.montoMensual | number }}</span>
+          </div>
+          <div class="ficha-meta">
             @if (filtroEstado === 'activos') {
-            <div class="ficha-pill" [ngClass]="estadoClase(a)">
+            <span class="ficha-estado" [ngClass]="estadoClase(a)">
               <ion-icon [name]="getEstado(a).pagoAlDia ? 'checkmark-circle' : 'close-circle'"></ion-icon>
               {{ getEstado(a).texto }}
-            </div>
+            </span>
+            <span class="ficha-punto">·</span>
             }
+            <span class="ficha-dia">Día {{ a.diaEntrada }}</span>
           </div>
         </div>
         <ion-button fill="clear" class="menu-btn" (click)="abrirAcciones(a, $event)" aria-label="Acciones del alumno">

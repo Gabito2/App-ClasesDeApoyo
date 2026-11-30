@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta de marca (alineada con las variables de la app web) -->
+    <color name="brand_primary">#6A1220</color>
+    <color name="brand_primary_dark">#54101A</color>
+    <color name="brand_primary_light">#8C2F3C</color>
+
+    <color name="app_background">#F6F5F5</color>
+    <color name="app_surface">#FFFFFF</color>
+    <color name="app_text">#2C2B30</color>
+    <color name="app_text_strong">#17161A</color>
+    <color name="app_text_muted">#68666D</color>
+    <color name="app_border">#EAE6E6</color>
+    <color name="app_divider">#F1EEEE</color>
+
+    <!-- Alias usados por el tema base de AppCompat -->
+    <color name="colorPrimary">@color/brand_primary</color>
+    <color name="colorPrimaryDark">@color/brand_primary_dark</color>
+    <color name="colorAccent">@color/brand_primary_light</color>
+</resources>
