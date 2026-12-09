@@ -42,11 +42,6 @@
   }
 }
 
-.ficha-deuda {
-  font-weight: 600;
-  color: var(--app-danger);
-  white-space: nowrap;
-}
 
 ion-button.wa-masivo {
   --background: var(--app-wa);
@@ -121,17 +116,6 @@ ion-list.lista {
   box-sizing: border-box;
 }
 
-.fila-acciones {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  flex-shrink: 0;
-
-  .chevron {
-    font-size: 17px;
-    color: var(--app-icon-muted);
-  }
-}
 
 .wa-btn {
   --padding-start: 6px;

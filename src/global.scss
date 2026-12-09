@@ -448,58 +448,46 @@ ion-searchbar.buscar {
   --background: var(--app-bg);
 }
 
-/* Modal de confirmación de cobros */
+/* Modal profesional de confirmación de cobros */
 .pago-modal {
-  --width: min(440px, calc(100% - 32px));
+  --width: min(460px, calc(100% - 32px));
   --height: auto;
-  --max-height: calc(100% - 32px);
-  --border-radius: 24px;
-  --box-shadow: 0 4px 12px rgba(26, 26, 26, 0.06), 0 24px 60px rgba(26, 26, 26, 0.16);
-  --backdrop-opacity: 0.42;
+  --border-radius: var(--app-radius-xl);
+  --box-shadow: 0 2px 6px rgba(26, 26, 26, 0.04), 0 18px 40px rgba(26, 26, 26, 0.1);
+  --backdrop-opacity: 0.38;
   align-items: center;
-
-  &::part(backdrop) {
-    backdrop-filter: blur(3px);
-  }
 }
 
 .pago-modal-header ion-toolbar {
-  --background: var(--app-surface);
-  --color: var(--app-text-strong);
-  --min-height: 62px;
-  --padding-start: 20px;
+  --background: var(--app-accent);
+  --color: var(--app-on-accent);
+  --min-height: 64px;
+  --padding-start: 18px;
   --padding-end: 12px;
-  --border-width: 0;
+  border-bottom: 0;
 
   ion-title {
     font-size: 1.02rem;
     font-weight: 700;
-    letter-spacing: -0.01em;
   }
 
   .pago-cerrar {
-    --width: 34px;
-    --height: 34px;
+    --width: 36px;
+    --height: 36px;
     --padding-start: 0;
     --padding-end: 0;
-    --border-radius: 50%;
-    --color: var(--app-text-muted);
-    --background: var(--app-surface-sunken);
-    --background-hover: var(--app-border);
-    --background-activated: var(--app-border);
-
-    ion-icon {
-      font-size: 18px;
-    }
+    --border-radius: var(--app-radius-pill);
+    --color: var(--app-on-accent);
+    --background: rgba(255, 255, 255, 0.14);
   }
 }
 
 .pago-modal-content {
   --background: var(--app-surface);
-  --padding-start: 20px;
-  --padding-end: 20px;
-  --padding-top: 4px;
-  --padding-bottom: 4px;
+  --padding-start: 22px;
+  --padding-end: 22px;
+  --padding-top: 20px;
+  --padding-bottom: 12px;
 }
 
 .pago-confirmacion {
@@ -513,7 +501,7 @@ ion-searchbar.buscar {
     gap: 12px;
     padding: 14px;
     border: 1px solid var(--app-border);
-    border-radius: 18px;
+    border-radius: var(--app-radius-lg);
     background: var(--app-surface-alt);
   }
 
@@ -522,8 +510,8 @@ ion-searchbar.buscar {
     place-items: center;
     flex: 0 0 44px;
     height: 44px;
-    border-radius: 14px;
-    background: var(--app-accent-wash-strong);
+    border-radius: var(--app-radius-md);
+    background: var(--app-accent-wash);
     color: var(--app-accent);
 
     ion-icon {
@@ -534,7 +522,6 @@ ion-searchbar.buscar {
   .pago-resumen-texto {
     display: flex;
     flex-direction: column;
-    gap: 5px;
     min-width: 0;
 
     strong {
@@ -542,192 +529,277 @@ ion-searchbar.buscar {
       text-overflow: ellipsis;
       white-space: nowrap;
       color: var(--app-text-strong);
-      font-size: 0.94rem;
-      font-weight: 700;
+      font-size: 0.92rem;
     }
   }
 
   .pago-periodo {
-    align-self: flex-start;
-    padding: 3px 9px;
-    border-radius: var(--app-radius-pill);
-    background: var(--app-accent-wash);
-    color: var(--app-accent);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-  }
-
-  .pago-monto-etiqueta {
-    display: block;
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--app-text-muted);
+    font-size: 0.76rem;
+    font-weight: 650;
+    text-transform: uppercase;
   }
 
-  .pago-monto-campo {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: -6px;
-    padding: 6px 14px;
-    border: 1.5px solid transparent;
-    border-radius: 16px;
-    background: var(--app-surface-sunken);
-    transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+  .pago-monto-input {
+    width: 100%;
+    --border-radius: var(--app-radius-md);
+    --border-width: 1px;
+    --border-color: var(--app-border-strong);
+    --highlight-height: 2px;
+    --highlight-color-focused: var(--app-accent);
+    min-height: 64px;
 
-    &:focus-within {
-      border-color: var(--app-accent);
-      background: var(--app-surface);
-      box-shadow: 0 0 0 4px var(--app-accent-ring);
-    }
-
-    .moneda {
-      color: var(--app-text-muted);
-      font-size: 1.35rem;
+    &::part(native) {
+      font-size: 1.18rem;
       font-weight: 700;
     }
   }
 
-  .pago-monto-input {
-    flex: 1;
-    min-width: 0;
-    --padding-start: 0;
-    --padding-end: 0;
-    --highlight-height: 0;
-    color: var(--app-text-strong);
-    font-size: 1.5rem;
+  .moneda {
+    color: var(--app-text-muted);
+    font-size: 1.1rem;
     font-weight: 700;
-
-    &::part(native) {
-      caret-color: var(--app-accent);
-    }
   }
 
   .pago-ayuda {
-    margin: -8px 0 0;
+    margin: -6px 0 0;
     color: var(--app-text-muted);
-    font-size: 0.74rem;
+    font-size: 0.76rem;
   }
 }
 
 .pago-modal-footer {
   background: var(--app-surface);
-  padding: 8px 20px 18px;
+  padding: 10px 22px calc(10px + var(--ion-safe-area-bottom, 0px));
 
   ion-toolbar {
     --background: transparent;
     --border-width: 0;
-    --min-height: 0;
   }
 
-  .pago-acciones {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  .pago-actions {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.8fr) minmax(150px, 1.2fr);
+    gap: 10px;
   }
 
   ion-button {
-    height: 52px;
+    height: 50px;
     margin: 0;
-    font-size: 0.95rem;
-    letter-spacing: -0.01em;
     text-transform: none;
+  }
+
+  ion-button.pago-cancelar {
+    --color: var(--app-text);
+    --border-radius: var(--app-radius-md);
+    font-weight: 650;
   }
 
   ion-button.pago-confirmar {
     --background: var(--app-accent);
     --background-hover: var(--ion-color-primary-tint);
     --background-activated: var(--ion-color-primary-shade);
-    --border-radius: 16px;
+    --border-radius: var(--app-radius-md);
     --color: var(--app-on-accent);
-    --box-shadow: var(--app-shadow-primary);
+    --box-shadow: 0 8px 24px rgba(var(--ion-color-primary-rgb), 0.2);
     font-weight: 700;
-
-    ion-icon {
-      font-size: 20px;
-    }
-  }
-
-  ion-button.pago-cancelar {
-    height: 46px;
-    --color: var(--app-text-muted);
-    --border-radius: 14px;
-    font-weight: 650;
   }
 }
 
 @media (max-width: 480px) {
-  /* Sigue siendo un diálogo centrado, con 16px de margen a cada lado */
+  .pago-modal {
+    --width: 100%;
+    --border-radius: var(--app-radius-xl) var(--app-radius-xl) 0 0;
+    align-items: end;
+  }
+
   .pago-modal-header ion-toolbar,
-  .pago-modal-content {
-    --padding-start: 18px;
-    --padding-end: 18px;
-  }
-
+  .pago-modal-content,
   .pago-modal-footer {
-    padding-left: 18px;
-    padding-right: 18px;
+    --padding-start: 16px;
+    --padding-end: 16px;
   }
 }
 
-/* Ficha de alumno: item de lista con avatar, datos y estado */
-ion-item.ficha {
+/* ── Ficha de alumno: tarjeta compartida por las listas de alumnos
+   (tab1 Alumnos / tab2 Vencimientos / tab3 Comprobantes).
+   Barra de estado al ras del borde izquierdo, avatar circular, datos y
+   monto/estado alineados a la derecha. ── */
+
+ion-item.ficha-alumno {
   --background: var(--app-surface);
-  --border-radius: var(--app-radius-lg);
-  --padding-top: 13px;
-  --padding-bottom: 13px;
-  --padding-start: 14px;
-  --padding-end: 8px;
-  --min-height: 72px;
+  --background-activated: var(--app-pressed);
+  --ripple-color: transparent;
+  --padding-start: 0;
+  --padding-end: 0;
   --inner-padding-end: 0;
-  margin-bottom: 8px;
-  /* Sin borde de host: el fondo interno ya es redondeado. El anillo
-     de sombra sigue el mismo radio y evita la línea recta duplicada. */
-  border: none;
-  border-left: 3px solid transparent;
-  border-radius: var(--app-radius-lg);
-  box-shadow: 0 0 0 1px var(--app-border), 0 1px 2px rgba(23, 22, 26, 0.03);
-  transition: box-shadow 0.15s ease, background 0.15s ease;
+  --min-height: auto;
+  --border-radius: var(--app-radius-xl);
+  margin-bottom: 10px;
+  border-radius: var(--app-radius-xl);
+  box-shadow: 0 0 0 1px var(--app-border), var(--app-shadow-card);
   overflow: hidden;
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
 
-  /* Raíl de estado: se lee la lista de un vistazo */
-  &.pendiente {
-    border-left-color: var(--app-border-strong);
-  }
-
-  &.mora {
-    border-left-color: var(--app-accent);
+  &:active {
+    transform: scale(0.994);
+    box-shadow: 0 0 0 1px var(--app-border-strong), var(--app-shadow-card);
   }
 }
 
-ion-item.ficha:active {
-  --background: var(--app-pressed);
-}
-
-.ficha-contenido {
+.alumno {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
   gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 10px 14px 18px;
+
+  /* Barra vertical de estado: 3px al ras del borde izquierdo de la tarjeta */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 14px auto 14px 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--app-border-strong);
+  }
 }
 
-.ficha-principal {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex: 1;
-  min-width: 0;
+ion-item.ficha-alumno.mora .alumno::before {
+  background: var(--app-accent);
 }
 
-.ficha-avatar {
+ion-item.ficha-alumno.ok .alumno::before {
+  background: var(--app-success-border);
+}
+
+.alumno-avatar {
+  flex: 0 0 44px;
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--app-surface-sunken);
+  color: var(--app-text-muted);
+  font-size: 0.79rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+ion-item.ficha-alumno.ok .alumno-avatar {
+  background: var(--app-success-wash);
+  color: var(--app-success-text);
+}
+
+ion-item.ficha-alumno.mora .alumno-avatar {
+  background: var(--app-accent-wash);
+  color: var(--app-accent);
+}
+
+.alumno-info {
+  flex: 1;
+  min-width: 0;
+
+  h2 {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 650;
+    letter-spacing: -0.012em;
+    color: var(--app-text-strong);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.alumno-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 0.86rem;
+    color: var(--app-icon-muted);
+  }
+}
+
+.alumno-sep {
+  flex-shrink: 0;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--app-border-strong);
+}
+
+.alumno-tel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.alumno-deuda {
+  font-weight: 650;
+  color: var(--app-accent-bright);
+  white-space: nowrap;
+}
+
+.alumno-lado {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  padding-inline-end: 2px;
+}
+
+.alumno-monto {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--app-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.alumno-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--app-text-muted);
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+ion-item.ficha-alumno.mora .alumno-estado {
+  color: var(--app-accent);
+}
+
+ion-item.ficha-alumno.pendiente .alumno-estado {
+  color: var(--app-text);
+}
+
+/* Avatar de los modales de detalle (perfil del alumno) */
+.ficha-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--app-radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -749,97 +821,13 @@ ion-item.ficha:active {
   &.pendiente {
     background: var(--app-surface-sunken);
     border-color: var(--app-border-strong);
-    color: var(--app-text-strong);
+    color: var(--app-text);
   }
 
-  /* En mora: avatar sólido en el color de marca, el punto de color más fuerte
-     de la lista para que el ojo caiga ahí primero. */
   &.mora {
-    background: var(--app-accent);
-    border-color: transparent;
-    color: var(--app-on-accent);
-  }
-}
-
-.ficha-info {
-  min-width: 0;
-  flex: 1;
-
-  h2 {
-    min-width: 0;
-    overflow: hidden;
-    margin: 0;
-    color: var(--app-text-strong);
-    font-size: 0.95rem;
-    font-weight: 650;
-    letter-spacing: -0.01em;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-}
-
-/* Nombre a la izquierda y cuota alineada a la derecha, como un libro mayor */
-.ficha-linea {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.ficha-monto {
-  flex-shrink: 0;
-  color: var(--app-text-strong);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.ficha-meta {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 3px;
-  overflow: hidden;
-  color: var(--app-text-muted);
-  font-size: 0.76rem;
-  white-space: nowrap;
-
-  .ficha-punto {
-    color: var(--app-border-strong);
-  }
-
-  .ficha-estado {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-width: 0;
-    overflow: hidden;
-    font-weight: 600;
-    text-overflow: ellipsis;
-
-    ion-icon {
-      flex-shrink: 0;
-      font-size: 0.82rem;
-    }
-
-    &.ok {
-      color: var(--app-text-muted);
-    }
-
-    &.pendiente {
-      color: var(--app-text);
-    }
-
-    &.mora {
-      color: var(--app-accent);
-      font-weight: 650;
-    }
-  }
-
-  .ficha-dia {
-    flex-shrink: 0;
+    background: var(--app-accent-wash);
+    border-color: var(--app-accent-ring);
+    color: var(--app-accent);
   }
 }
 

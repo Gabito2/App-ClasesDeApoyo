@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonIcon, IonModal, IonButton, IonButtons, IonActionSheet, IonInput, IonSelect, IonSelectOption, IonSearchbar, IonToast, IonAlert, IonSegment, IonSegmentButton, IonFooter } from '@ionic/angular/standalone';
 import { ActionSheetButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { personAdd, create, trash, close, ellipsisVertical, personRemove, checkmarkCircle, closeCircle, searchOutline, personOutline, logoWhatsapp, calendarOutline } from 'ionicons/icons';
+import { personAdd, create, trash, close, ellipsisVertical, personRemove, checkmarkCircle, closeCircle, searchOutline, personOutline, logoWhatsapp, calendarOutline, callOutline } from 'ionicons/icons';
 import { AlumnoService } from '../services/alumno.service';
 import { Alumno } from '../models/alumno.model';
 import { NotificationService } from '../services/notification.service';
@@ -68,7 +68,7 @@ export class Tab1Page {
   ];
 
   constructor() {
-    addIcons({ personAdd, create, trash, close, ellipsisVertical, personRemove, checkmarkCircle, closeCircle, searchOutline, personOutline, logoWhatsapp, calendarOutline });
+    addIcons({ personAdd, create, trash, close, ellipsisVertical, personRemove, checkmarkCircle, closeCircle, searchOutline, personOutline, logoWhatsapp, calendarOutline, callOutline });
   }
 
   get alumnosFiltrados(): Alumno[] {

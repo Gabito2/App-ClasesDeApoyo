@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonIcon, IonButton, IonButtons, IonModal, IonToast, IonSearchbar, IonSelect, IonSelectOption, IonInput } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { receiptOutline, logoWhatsapp, shareSocial, chevronForward, close, checkmarkCircle, search, cashOutline, calendarOutline } from 'ionicons/icons';
+import { receiptOutline, logoWhatsapp, shareSocial, close, search, cashOutline, calendarOutline } from 'ionicons/icons';
 import { AlumnoService } from '../services/alumno.service';
 import { ComprobanteService } from '../services/comprobante.service';
 import { Alumno, Comprobante } from '../models/alumno.model';
@@ -47,7 +47,7 @@ export class Tab3Page {
   toastMsg = '';
 
   constructor() {
-    addIcons({ receiptOutline, logoWhatsapp, shareSocial, chevronForward, close, checkmarkCircle, search, cashOutline, calendarOutline });
+    addIcons({ receiptOutline, logoWhatsapp, shareSocial, close, search, cashOutline, calendarOutline });
   }
 
   ionViewWillEnter() {

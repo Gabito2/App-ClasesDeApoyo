@@ -1,15 +1,15 @@
 import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonIcon, IonButton } from '@ionic/angular/standalone';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonIcon, IonGrid, IonRow, IonCol, IonButton } from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
-import { people, cash, checkmarkCircle, closeCircle, bulb, arrowUp, arrowDown, calendarNumber, trophy } from 'ionicons/icons';
+import { statsChart, people, cash, bulb, arrowUp, arrowDown, calendarNumber, trophy } from 'ionicons/icons';
 import { AlumnoService } from '../services/alumno.service';
 
 @Component({
   selector: 'app-tab4',
   templateUrl: 'tab4.page.html',
   styleUrls: ['tab4.page.scss'],
-  imports: [CommonModule, IonHeader, IonToolbar, IonTitle, IonContent, IonIcon, IonButton],
+  imports: [CommonModule, IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonCardHeader, IonCardTitle, IonCardContent, IonIcon, IonGrid, IonRow, IonCol, IonButton],
 })
 export class Tab4Page {
   private alumnoService = inject(AlumnoService);
@@ -25,7 +25,7 @@ export class Tab4Page {
   readonly MESES_CORTOS = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
   constructor() {
-    addIcons({ people, cash, checkmarkCircle, closeCircle, bulb, arrowUp, arrowDown, calendarNumber, trophy });
+    addIcons({ statsChart, people, cash, bulb, arrowUp, arrowDown, calendarNumber, trophy });
   }
 
   ionViewDidEnter() {

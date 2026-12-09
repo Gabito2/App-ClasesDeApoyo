@@ -49,25 +49,23 @@
   @if (filtrados.length > 0) {
   <ion-list class="lista" lines="none" appEntradaLista>
     @for (a of filtrados; track a.id) {
-    <ion-item button class="ficha" (click)="abrirFormulario(a)">
-      <div class="ficha-contenido">
-        <div class="ficha-principal">
-          <div class="ficha-avatar" [class.ok]="conteo(a) > 0">{{ iniciales(a) }}</div>
-          <div class="ficha-info">
-            <h2>{{ a.nombre }} {{ a.apellido }}</h2>
-            <div class="ficha-meta">
-              <span class="ficha-monto">${{ a.montoMensual | number }}</span>
-              <span class="ficha-punto">·</span>
-              <span>Vence día {{ a.diaEntrada }}</span>
-            </div>
-            <div class="ficha-pill" [class.ok]="conteo(a) > 0" [class.pendiente]="conteo(a) === 0">
-              <ion-icon [name]="conteo(a) > 0 ? 'checkmark-circle' : 'receipt-outline'"></ion-icon>
-              {{ conteo(a) > 0 ? conteo(a) + ' comprobante' + (conteo(a) === 1 ? '' : 's') : 'Sin comprobantes' }}
-            </div>
-          </div>
+    <ion-item button class="ficha-alumno" [ngClass]="conteo(a) > 0 ? 'ok' : 'pendiente'" (click)="abrirFormulario(a)">
+      <div class="alumno">
+        <div class="alumno-avatar">{{ iniciales(a) }}</div>
+
+        <div class="alumno-info">
+          <h2>{{ a.nombre }} {{ a.apellido }}</h2>
+          <p class="alumno-sub">
+            <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+            <span>Día {{ a.diaEntrada }}</span>
+          </p>
         </div>
-        <div class="fila-acciones">
-          <ion-icon name="chevron-forward" class="chevron"></ion-icon>
+
+        <div class="alumno-lado">
+          <span class="alumno-monto">${{ a.montoMensual | number }}</span>
+          <span class="alumno-estado">
+            {{ conteo(a) > 0 ? conteo(a) + ' comprobante' + (conteo(a) === 1 ? '' : 's') : 'Sin comprobantes' }}
+          </span>
         </div>
       </div>
     </ion-item>
