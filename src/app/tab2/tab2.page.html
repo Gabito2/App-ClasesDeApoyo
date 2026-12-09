@@ -153,53 +153,58 @@
     [message]="'Se abrirá WhatsApp con un mensaje para cada uno de los ' + vencidosConTelefono.length + ' alumno(s) con cuota vencida. ¿Continuar?'"
     [buttons]="bulkAlertButtons" (didDismiss)="isBulkAlertOpen = false"></ion-alert>
 
-  <!-- Confirmación visual del cobro -->
+  <!-- Confirmación visual del cobro: se arma como un comprobante -->
   <ion-modal class="pago-modal" [isOpen]="isPagoModalOpen" (didDismiss)="cerrarPagoModal()">
     <ng-template>
-      <ion-header class="pago-modal-header">
-        <ion-toolbar>
-          <ion-title>Confirmar cobro</ion-title>
-          <ion-buttons slot="end">
-            <ion-button class="pago-cerrar" (click)="cerrarPagoModal()" aria-label="Cancelar">
+      <div class="pago-ticket">
+        <div class="pago-hero">
+          <div class="pago-hero-top">
+            <span class="pago-hero-label">Confirmar cobro</span>
+            <ion-button fill="clear" class="pago-cerrar" (click)="cerrarPagoModal()" aria-label="Cancelar">
               <ion-icon name="close" slot="icon-only"></ion-icon>
             </ion-button>
-          </ion-buttons>
-        </ion-toolbar>
-      </ion-header>
-      <ion-content class="pago-modal-content">
-        <div class="pago-confirmacion">
-          <div class="pago-resumen">
-            <div class="pago-resumen-icono">
-              <ion-icon name="cash-outline"></ion-icon>
-            </div>
-            <div class="pago-resumen-texto">
-              <strong>{{ selectedAlumno?.nombre }} {{ selectedAlumno?.apellido }}</strong>
-              <span class="pago-periodo">{{ mesLabel(pagoAlerta.mes) }} {{ pagoAlerta.anio }}</span>
-            </div>
           </div>
 
-          <label class="pago-monto-etiqueta" for="pago-monto">Monto cobrado</label>
-          <div class="pago-monto-campo">
-            <span class="moneda">$</span>
-            <ion-input id="pago-monto" class="pago-monto-input" [(ngModel)]="pagoMonto" type="number"
-              min="1" inputmode="decimal" placeholder="0" aria-label="Monto cobrado"></ion-input>
-          </div>
+          @if (selectedAlumno) {
+          <h2 class="pago-alumno">{{ selectedAlumno.nombre }} {{ selectedAlumno.apellido }}</h2>
+          }
+          <span class="pago-periodo">{{ mesLabel(pagoAlerta.mes) }} {{ pagoAlerta.anio }}</span>
 
-          <p class="pago-ayuda">Se registrará con la fecha de hoy.</p>
+          <div class="pago-monto">
+            <span class="pago-monto-moneda" aria-hidden="true">$</span>
+            <input class="pago-monto-input" [(ngModel)]="pagoMonto" (focus)="seleccionarMonto($event)"
+              type="number" min="1" inputmode="decimal" placeholder="0" autocomplete="off"
+              aria-label="Monto cobrado" />
+          </div>
+          <span class="pago-monto-hint">Monto cobrado</span>
         </div>
-      </ion-content>
-      <ion-footer class="pago-modal-footer">
-        <ion-toolbar>
-          <div class="pago-acciones">
-            <ion-button class="pago-confirmar" [disabled]="!pagoMonto || pagoMonto <= 0"
-              (click)="confirmarPago()">
-              <ion-icon slot="start" name="checkmark-circle"></ion-icon>
-              Confirmar cobro
-            </ion-button>
-            <ion-button fill="clear" class="pago-cancelar" (click)="cerrarPagoModal()">Cancelar</ion-button>
+
+        <div class="pago-detalle">
+          <div class="pago-fila">
+            <span>Fecha de cobro</span>
+            <strong>Hoy</strong>
           </div>
-        </ion-toolbar>
-      </ion-footer>
+          <div class="pago-fila">
+            <span>Cuota mensual</span>
+            <strong>${{ selectedAlumno?.montoMensual | number }}</strong>
+          </div>
+          <div class="pago-fila">
+            <span>Comprobante</span>
+            <strong>Automático</strong>
+          </div>
+        </div>
+
+        <div class="pago-acciones">
+          <ion-button expand="block" class="pago-confirmar" [disabled]="!pagoMonto || pagoMonto <= 0"
+            (click)="confirmarPago()">
+            <ion-icon slot="start" name="checkmark-circle"></ion-icon>
+            Confirmar cobro
+          </ion-button>
+          <ion-button expand="block" fill="clear" class="pago-cancelar" (click)="cerrarPagoModal()">
+            Cancelar
+          </ion-button>
+        </div>
+      </div>
     </ng-template>
   </ion-modal>
 

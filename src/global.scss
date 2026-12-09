@@ -448,176 +448,280 @@ ion-searchbar.buscar {
   --background: var(--app-bg);
 }
 
-/* Modal profesional de confirmación de cobros */
+/* ── Modal de cobro: se presenta como un comprobante ── */
+
 .pago-modal {
-  --width: min(460px, calc(100% - 32px));
+  --width: min(400px, calc(100% - 32px));
   --height: auto;
-  --border-radius: var(--app-radius-xl);
-  --box-shadow: 0 2px 6px rgba(26, 26, 26, 0.04), 0 18px 40px rgba(26, 26, 26, 0.1);
-  --backdrop-opacity: 0.38;
+  --max-height: calc(100% - 32px);
+  /* Transparente para que los "recortes" del ticket dejen ver el fondo. */
+  --background: transparent;
+  --border-radius: var(--app-radius-2xl);
+  --box-shadow: 0 12px 30px rgba(20, 8, 10, 0.16), 0 30px 70px rgba(20, 8, 10, 0.26);
+  --backdrop-opacity: 0.5;
   align-items: center;
 }
 
-.pago-modal-header ion-toolbar {
-  --background: var(--app-accent);
-  --color: var(--app-on-accent);
-  --min-height: 64px;
-  --padding-start: 18px;
-  --padding-end: 12px;
-  border-bottom: 0;
-
-  ion-title {
-    font-size: 1.02rem;
-    font-weight: 700;
-  }
-
-  .pago-cerrar {
-    --width: 36px;
-    --height: 36px;
-    --padding-start: 0;
-    --padding-end: 0;
-    --border-radius: var(--app-radius-pill);
-    --color: var(--app-on-accent);
-    --background: rgba(255, 255, 255, 0.14);
-  }
-}
-
-.pago-modal-content {
-  --background: var(--app-surface);
-  --padding-start: 22px;
-  --padding-end: 22px;
-  --padding-top: 20px;
-  --padding-bottom: 12px;
-}
-
-.pago-confirmacion {
+.pago-ticket {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  width: 100%;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden auto;
+  border-radius: var(--app-radius-2xl);
+  color: var(--app-text);
+}
 
-  .pago-resumen {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 14px;
-    border: 1px solid var(--app-border);
-    border-radius: var(--app-radius-lg);
-    background: var(--app-surface-alt);
-  }
+/* ── Cabecera: el monto que se está cobrando ── */
 
-  .pago-resumen-icono {
-    display: grid;
-    place-items: center;
-    flex: 0 0 44px;
-    height: 44px;
-    border-radius: var(--app-radius-md);
-    background: var(--app-accent-wash);
-    color: var(--app-accent);
+.pago-hero {
+  --pago-notch: 12px;
+  position: relative;
+  padding: 16px 22px 26px;
+  background:
+    radial-gradient(120% 100% at 88% -10%, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 58%),
+    radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px) 0 0 / 14px 14px,
+    linear-gradient(158deg, var(--app-accent) 0%, var(--ion-color-primary-shade) 100%);
+  color: var(--app-on-accent);
+  text-align: center;
+  /* Perforación del comprobante: dashes claros sobre el degradado. */
+  border-bottom: 2px dashed rgba(255, 255, 255, 0.32);
 
-    ion-icon {
-      font-size: 22px;
-    }
-  }
+  /* Esquinas inferiores "troqueladas", como el borde de un comprobante. */
+  mask:
+    radial-gradient(circle var(--pago-notch) at 0 100%, transparent 96%, #000 100%),
+    radial-gradient(circle var(--pago-notch) at 100% 100%, transparent 96%, #000 100%);
+  mask-composite: intersect;
+}
 
-  .pago-resumen-texto {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
+.pago-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
 
-    strong {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: var(--app-text-strong);
-      font-size: 0.92rem;
-    }
-  }
+.pago-hero-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
 
-  .pago-periodo {
-    color: var(--app-text-muted);
-    font-size: 0.76rem;
-    font-weight: 650;
-    text-transform: uppercase;
-  }
+ion-button.pago-cerrar {
+  --width: 30px;
+  --height: 30px;
+  --min-height: 30px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --border-radius: var(--app-radius-pill);
+  --color: var(--app-on-accent);
+  --background: rgba(255, 255, 255, 0.14);
+  --background-hover: rgba(255, 255, 255, 0.22);
+  --background-activated: rgba(255, 255, 255, 0.26);
+  width: 30px;
+  height: 30px;
+  margin: 0;
 
-  .pago-monto-input {
-    width: 100%;
-    --border-radius: var(--app-radius-md);
-    --border-width: 1px;
-    --border-color: var(--app-border-strong);
-    --highlight-height: 2px;
-    --highlight-color-focused: var(--app-accent);
-    min-height: 64px;
-
-    &::part(native) {
-      font-size: 1.18rem;
-      font-weight: 700;
-    }
-  }
-
-  .moneda {
-    color: var(--app-text-muted);
-    font-size: 1.1rem;
-    font-weight: 700;
-  }
-
-  .pago-ayuda {
-    margin: -6px 0 0;
-    color: var(--app-text-muted);
-    font-size: 0.76rem;
+  ion-icon {
+    font-size: 17px;
   }
 }
 
-.pago-modal-footer {
+.pago-alumno {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+.pago-periodo {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 10px;
+  border-radius: var(--app-radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* El número es el protagonista y se edita en el lugar. */
+.pago-monto {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 16px;
+  line-height: 1.05;
+
+  .pago-monto-moneda {
+    font-size: 1.4rem;
+    font-weight: 650;
+    opacity: 0.55;
+  }
+}
+
+input.pago-monto-input {
+  /* El campo crece a medida que se escribe el monto (field-sizing). */
+  field-sizing: content;
+  width: auto;
+  min-width: 2ch;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  caret-color: currentColor;
+  appearance: none;
+
+  &:focus {
+    outline: none;
+  }
+
+  &::placeholder {
+    color: currentColor;
+    opacity: 0.4;
+  }
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    margin: 0;
+    appearance: none;
+  }
+}
+
+.pago-monto-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ── Detalle del comprobante ── */
+
+.pago-detalle {
+  --pago-notch: 12px;
+  padding: 12px 22px 8px;
   background: var(--app-surface);
-  padding: 10px 22px calc(10px + var(--ion-safe-area-bottom, 0px));
 
-  ion-toolbar {
-    --background: transparent;
-    --border-width: 0;
+  /* Mismo troquel, ahora en las esquinas superiores, para cerrar la línea. */
+  mask:
+    radial-gradient(circle var(--pago-notch) at 0 0, transparent 96%, #000 100%),
+    radial-gradient(circle var(--pago-notch) at 100% 0, transparent 96%, #000 100%);
+  mask-composite: intersect;
+}
+
+.pago-fila {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--app-divider);
+
+  span {
+    flex-shrink: 0;
+    color: var(--app-text-muted);
   }
 
-  .pago-actions {
-    display: grid;
-    grid-template-columns: minmax(110px, 0.8fr) minmax(150px, 1.2fr);
-    gap: 10px;
+  strong {
+    overflow: hidden;
+    color: var(--app-text-strong);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
+
+  &:last-child {
+    padding-bottom: 4px;
+    border-bottom: 0;
+  }
+}
+
+/* ── Acciones ── */
+
+.pago-acciones {
+  padding: 6px 22px calc(16px + var(--ion-safe-area-bottom, 0px));
+  background: var(--app-surface);
 
   ion-button {
     height: 50px;
     margin: 0;
     text-transform: none;
-  }
-
-  ion-button.pago-cancelar {
-    --color: var(--app-text);
-    --border-radius: var(--app-radius-md);
-    font-weight: 650;
+    letter-spacing: -0.01em;
   }
 
   ion-button.pago-confirmar {
     --background: var(--app-accent);
-    --background-hover: var(--ion-color-primary-tint);
+    --background-hover: var(--app-accent-bright);
     --background-activated: var(--ion-color-primary-shade);
-    --border-radius: var(--app-radius-md);
+    --border-radius: var(--app-radius-lg);
     --color: var(--app-on-accent);
-    --box-shadow: 0 8px 24px rgba(var(--ion-color-primary-rgb), 0.2);
-    font-weight: 700;
+    --box-shadow: 0 10px 24px rgba(var(--ion-color-primary-rgb), 0.24);
+    font-size: 0.95rem;
+    font-weight: 650;
+
+    ion-icon {
+      font-size: 19px;
+    }
+
+    /* Deshabilitado: gris plano, sin sombra, para señalar que falta el monto. */
+    &.button-disabled {
+      opacity: 1;
+
+      &::part(native) {
+        background: var(--app-surface-sunken) !important;
+        color: var(--app-text-subtle) !important;
+        box-shadow: none !important;
+      }
+    }
+  }
+
+  ion-button.pago-cancelar {
+    --color: var(--app-text-muted);
+    height: 42px;
+    margin-top: 2px;
+    font-weight: 600;
   }
 }
 
 @media (max-width: 480px) {
   .pago-modal {
     --width: 100%;
-    --border-radius: var(--app-radius-xl) var(--app-radius-xl) 0 0;
+    --max-height: calc(100% - 16px);
+    --border-radius: var(--app-radius-2xl) var(--app-radius-2xl) 0 0;
     align-items: end;
   }
 
-  .pago-modal-header ion-toolbar,
-  .pago-modal-content,
-  .pago-modal-footer {
-    --padding-start: 16px;
-    --padding-end: 16px;
+  .pago-ticket {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: var(--app-radius-2xl) var(--app-radius-2xl) 0 0;
+  }
+
+  .pago-hero,
+  .pago-detalle,
+  .pago-acciones {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }
 

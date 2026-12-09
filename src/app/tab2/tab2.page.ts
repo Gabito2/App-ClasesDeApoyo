@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonIcon, IonSearchbar, IonButton, IonButtons, IonAlert, IonToast, IonModal, IonInput, IonFooter } from '@ionic/angular/standalone';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonIcon, IonSearchbar, IonButton, IonButtons, IonAlert, IonToast, IonModal } from '@ionic/angular/standalone';
 import { AlertButton } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { calendar, checkmarkCircle, closeCircle, search, logoWhatsapp, chevronForward, chevronBack, cashOutline, calendarOutline, alertCircle, hourglassOutline, close } from 'ionicons/icons';
@@ -32,7 +32,7 @@ interface MesInfo {
   selector: 'app-tab2',
   templateUrl: 'tab2.page.html',
   styleUrls: ['tab2.page.scss'],
-  imports: [CommonModule, FormsModule, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonIcon, IonSearchbar, IonButton, IonButtons, IonAlert, IonToast, IonModal, IonInput, IonFooter, EntradaListaDirective],
+  imports: [CommonModule, FormsModule, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonIcon, IonSearchbar, IonButton, IonButtons, IonAlert, IonToast, IonModal, EntradaListaDirective],
 })
 export class Tab2Page {
   private alumnoService = inject(AlumnoService);
@@ -244,6 +244,11 @@ export class Tab2Page {
   cerrarPagoModal() {
     this.isPagoModalOpen = false;
     this.pagoMonto = null;
+  }
+
+  /** Al enfocar el monto, selecciona todo para poder reemplazarlo de una. */
+  seleccionarMonto(event: Event) {
+    (event.target as HTMLInputElement).select();
   }
 
   confirmarPago() {

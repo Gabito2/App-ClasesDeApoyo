@@ -49,7 +49,7 @@ ion-button.btn-agregar {
 /* ── Panel superior: filtro ── */
 
 .panel-superior {
-  padding: 4px 16px 0;
+  padding: 8px 16px 0;
   max-width: 720px;
   margin: 0 auto;
   width: 100%;
@@ -84,6 +84,8 @@ ion-button.btn-agregar {
   padding: 0 16px 4px;
   max-width: 720px;
   margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .chips {
@@ -125,13 +127,16 @@ ion-button.btn-agregar {
 
 ion-list.lista {
   background: transparent;
-  padding: 10px 16px 0;
+  padding: 0 16px;
   max-width: 720px;
   margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 
 .menu-btn {
+  flex-shrink: 0;
   --padding-start: 6px;
   --padding-end: 6px;
   --min-width: 36px;
